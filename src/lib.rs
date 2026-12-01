@@ -1,0 +1,28 @@
+use std::{
+    fs::File,
+    io::{self, BufRead, BufReader},
+    vec,
+};
+
+pub fn read_file(input_file_path: &str) -> io::Result<Vec<String>> {
+    let file = File::open(input_file_path)?;
+    let reader = BufReader::new(file);
+    let mut file_lines: Vec<String> = vec![];
+    for line in reader.lines() {
+        let line = line?;
+        file_lines.push(line);
+    }
+    Ok(file_lines)
+}
+
+pub fn extract_nums(input_file_path: &str) -> Vec<isize> {
+    let mut nums = vec![];
+    if let Ok(lines) = read_file(input_file_path) {
+        for line in lines {
+            if let Ok(num) = line.trim().parse() {
+                nums.push(num);
+            }
+        }
+    }
+    nums
+}

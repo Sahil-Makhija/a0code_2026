@@ -26,3 +26,16 @@ pub fn extract_nums(input_file_path: &str) -> Vec<isize> {
     }
     nums
 }
+
+pub fn get_first_line(input_file_path: &str) -> String {
+    let mut first_line = String::from("");
+    if let Ok(lines) = read_file(input_file_path) {
+        match lines.get(0) {
+            Some(line) => {
+                first_line.push_str(&line.trim());
+            }
+            None => {}
+        }
+    }
+    first_line
+}

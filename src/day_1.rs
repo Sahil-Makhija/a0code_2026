@@ -17,8 +17,6 @@ pub fn product_of_top3_frequent(input_file_path: &str) -> isize {
     let mut nums: Vec<(isize, usize)> = dict.into_iter().collect();
     nums.sort_by(|a, b| b.1.cmp(&a.1));
 
-    // println!("{nums:?}");
-
     let nums: Vec<(isize, usize)> = nums.into_iter().take(3).collect();
     for n in nums {
         product *= n.0

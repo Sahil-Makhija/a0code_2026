@@ -1,8 +1,18 @@
 use std::{
     fs::File,
-    io::{self, BufRead, BufReader},
+    io::{self, BufRead, BufReader, Read},
     vec,
 };
+
+pub fn read_file_limit(path: &str, max_bytes: u64) -> io::Result<String> {
+    let file = File::open(path)?;
+    let mut buffer = String::new();
+
+    // Limit the reader to `max_bytes`
+    file.take(max_bytes).read_to_string(&mut buffer)?;
+
+    Ok(buffer)
+}
 
 pub fn read_file(input_file_path: &str) -> io::Result<Vec<String>> {
     let file = File::open(input_file_path)?;

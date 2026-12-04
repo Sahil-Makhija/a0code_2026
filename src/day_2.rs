@@ -31,7 +31,7 @@ pub fn get_total_distance(inputs: &Vec<usize>) -> usize {
 }
 
 pub fn sort_waypoints(inputs: &mut Vec<usize>) {
-    inputs.sort_by(|a, b| (b).cmp(a));
+    inputs.sort_by(|a, b| (step(1, *b)).cmp(&step(1, *a)));
 }
 
 pub fn part_1(input_file_path: &str) -> usize {
